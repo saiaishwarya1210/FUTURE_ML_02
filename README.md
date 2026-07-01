@@ -29,32 +29,42 @@ Customer Support Ticket Dataset
 ## Machine Learning Workflow
 1. Load Dataset
 2. Clean Ticket Text
-3. Convert Text to TF-IDF Features
-4. Train Logistic Regression Models
-5. Predict Ticket Type
-6. Predict Ticket Priority
-7. Evaluate Performance
+3. Combine Subject and Description
+4. Convert Text to TF-IDF Features
+5. Train Logistic Regression Models for Category and Priority
+6. Predict Ticket Type
+7. Predict Ticket Priority
+8. Evaluate Performance with accuracy, precision, recall, and confusion matrix
+
+## Streamlit Demo
+- `app.py` is a web interface for entering ticket subject and description
+- The app predicts category and urgency priority in real time
+- Models are loaded from the `models/` directory
 
 ## Results
-
-### Ticket Type Classification
-Accuracy: 20.1%
-
-### Priority Prediction
-Accuracy: 26.3%
+The notebook is updated to use a validated training pipeline with:
+- TF-IDF text features
+- Logistic regression classifiers
+- Category classification into ticket types
+- Priority mapping into High / Medium / Low
 
 ## Project Structure
-
 FUTURE_ML_02
 ├── data
-├── notebooks
 ├── models
-├── screenshots
+├── notebook
 ├── requirements.txt
-└── README.md
+├── README.md
+├── app.py
+└── train_ticket_models.py
+
+## How to Run
+1. Install dependencies: `pip install -r requirements.txt`
+2. Train models: `python train_ticket_models.py`
+3. Launch Streamlit app: `streamlit run app.py`
 
 ## Future Improvements
-- Use advanced NLP techniques
-- Experiment with BERT and Transformer models
-- Hyperparameter tuning
-- Feature engineering
+- Add model cross-validation and hyperparameter tuning
+- Improve text preprocessing with lemmatization
+- Add more business-aware priority features
+- Use transformer-based text embeddings for stronger accuracy
